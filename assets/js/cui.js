@@ -369,7 +369,7 @@
         store.update({ installed: true });
         print("starting FullWidget...", "tty-ok");
         setTimeout(() => {
-          location.href = "index.html";
+          location.href = "Widget.html";
         }, 250);
         break;
 

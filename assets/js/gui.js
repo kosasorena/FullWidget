@@ -148,7 +148,7 @@
     } else {
       state.installed = true;
       store.save(state);
-      location.href = "index.html";
+      location.href = "Widget.html";
     }
   });
 
