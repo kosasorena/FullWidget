@@ -1,0 +1,14 @@
+{
+  "installed": false,
+  "theme": "monochrome",
+  "layout": "split",
+  "title": "AFK",
+  "subtitle": "Away from keyboard",
+  "showSeconds": true,
+  "widgets": [
+    "clock",
+    "memo"
+  ],
+  "memoText": "離席中です。\n用件はメッセージでお願いします。",
+  "timerMinutes": 25
+}
