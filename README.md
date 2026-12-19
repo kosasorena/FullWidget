@@ -108,3 +108,6 @@ FullWidget/
 └── docs/
     └── ARCHITECTURE.md # 拡張・開発ガイド
 ```
+
+
+WebConsoleは[こちら](https://github.com/kosasorena/webconsole.git
