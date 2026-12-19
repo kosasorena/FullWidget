@@ -275,6 +275,21 @@ body {
   50% { transform: scale(1.08); opacity: 0.95; }
 }
 
+/* FormatOrder (.fo) Mod Widget */
+.fo-mod-wrap {
+  width: 100%;
+  max-width: 960px;
+}
+
+.fo-mod-output {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--fg);
+}
+
 /* Minimal status bar (auto-subtle) */
 .hud-bar {
   position: fixed;
