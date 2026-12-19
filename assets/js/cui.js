@@ -17,9 +17,110 @@
   }
 
   function banner() {
-    print("FullWidget WebConsole (v1.2 — CustomFullWidget .cfw mod support)", "tty-ok");
+    print("FullWidget WebConsole (v1.3 — Git .cfw mod installer)", "tty-ok");
     print("Type 'help' for available commands, 'start' to launch.", "tty-muted");
     print("");
+  }
+
+  /**
+   * Parse GitHub repository reference:
+   *   - owner/repo
+   *   - owner/repo@branch
+   *   - https://github.com/owner/repo
+   *   - https://github.com/owner/repo.git
+   *   - https://github.com/owner/repo/tree/branch
+   */
+  function parseGitHubRepo(input) {
+    let ref = null;
+    let cleaned = String(input || "").trim();
+
+    if (cleaned.includes("@") && !cleaned.startsWith("http")) {
+      const idx = cleaned.lastIndexOf("@");
+      ref = cleaned.slice(idx + 1).trim();
+      cleaned = cleaned.slice(0, idx).trim();
+    }
+
+    const urlMatch = cleaned.match(
+      /^https?:\/\/github\.com\/([^/\s]+)\/([^/\s#?]+?)(?:\.git)?(?:\/tree\/([^/\s#?]+))?\/?$/i
+    );
+    if (urlMatch) {
+      return {
+        owner: urlMatch[1],
+        repo: urlMatch[2],
+        ref: urlMatch[3] || ref || null
+      };
+    }
+
+    const shortMatch = cleaned.match(/^([^/\s]+)\/([^/\s]+?)(?:\.git)?$/);
+    if (shortMatch) {
+      return {
+        owner: shortMatch[1],
+        repo: shortMatch[2],
+        ref: ref || null
+      };
+    }
+
+    throw new Error(`Invalid GitHub repository: ${input}`);
+  }
+
+  async function installFromGit(rawRepo) {
+    const { owner, repo, ref } = parseGitHubRepo(rawRepo);
+    const refQuery = ref ? `?ref=${encodeURIComponent(ref)}` : "";
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/.fullwidget${refQuery}`;
+
+    print(`fetching ${owner}/${repo}/.fullwidget${ref ? ` (${ref})` : ""} ...`, "tty-muted");
+
+    const res = await fetch(apiUrl, {
+      headers: { Accept: "application/vnd.github.v3+json" }
+    });
+
+    if (res.status === 404) {
+      throw new Error(`.fullwidget/ directory not found in ${owner}/${repo}`);
+    }
+    if (!res.ok) {
+      throw new Error(`GitHub API error: HTTP ${res.status}`);
+    }
+
+    const entries = await res.json();
+    if (!Array.isArray(entries)) {
+      throw new Error(".fullwidget must be a directory containing .cfw files");
+    }
+
+    const cfwFiles = entries.filter(
+      (item) => item.type === "file" && item.name.toLowerCase().endsWith(".cfw")
+    );
+
+    if (cfwFiles.length === 0) {
+      throw new Error(`no .cfw files found in ${owner}/${repo}/.fullwidget/`);
+    }
+
+    const cfg = store.load();
+    const nextWidgets = new Set(cfg.widgets);
+    let installedCount = 0;
+
+    for (const file of cfwFiles) {
+      const fileRes = await fetch(file.download_url);
+      if (!fileRes.ok) {
+        print(`failed: ${file.name} (HTTP ${fileRes.status})`, "tty-err");
+        continue;
+      }
+      const source = await fileRes.text();
+      const baseName = file.name.replace(/\.cfw$/i, "");
+      const modId = `${repo}-${baseName}`.toLowerCase().replace(/[^a-z0-9_-]/g, "");
+
+      const entry = mods.add(modId, source, {
+        name: `${baseName}`,
+        description: `${owner}/${repo} (.fullwidget/${file.name})`
+      });
+      nextWidgets.add(entry.id);
+      installedCount++;
+      print(`installed: ${entry.id}  <-  .fullwidget/${file.name}`, "tty-ok");
+    }
+
+    if (installedCount > 0) {
+      store.update({ widgets: Array.from(nextWidgets), installed: true });
+      print(`done: ${installedCount} mod(s) installed from ${owner}/${repo}`, "tty-ok");
+    }
   }
 
   async function handleMod(args) {
@@ -35,8 +136,26 @@
       list.forEach((m) => {
         const active = cfg.widgets.includes(m.id) ? "[x]" : "[ ]";
         const ph = (m.placeholders || []).map((f) => `${f.name}:${f.type}`).join(", ");
-        print(`  ${active} ${m.id.padEnd(14)} { ${ph || "-"} }`);
+        print(`  ${active} ${m.id.padEnd(20)} { ${ph || "-"} }`);
       });
+      return;
+    }
+
+    if (sub === "install") {
+      if (args[1] === "git") {
+        const target = args[2];
+        if (!target) {
+          print("usage: mod install git <owner/repo[@branch] | GitHub URL>", "tty-warn");
+          return;
+        }
+        try {
+          await installFromGit(target);
+        } catch (e) {
+          print(`error: ${e.message}`, "tty-err");
+        }
+        return;
+      }
+      print("usage: mod install git <owner/repo[@branch] | GitHub URL>", "tty-warn");
       return;
     }
 
@@ -128,7 +247,7 @@
       return;
     }
 
-    print("usage: mod <list|add|load|set|show|remove>", "tty-warn");
+    print("usage: mod <list|install git|add|load|set|show|remove>", "tty-warn");
   }
 
   async function run(raw) {
@@ -148,30 +267,31 @@
     switch (cmd) {
       case "help":
         print("Commands:");
-        print("  list                     利用可能なウィジェット / mod 一覧");
-        print("  install <id ...>         ウィジェットまたは mod を有効化");
-        print("  remove <id ...>          ウィジェットまたは mod を無効化");
-        print("  mod list                 インストール済み .cfw mod 一覧");
-        print("  mod add <id> <cfw>       FormatOrder 書式の文字列から mod を追加");
-        print("  mod load <id> <url>      .cfw ファイルを読込 (例: mod load banner ./mods/afk-banner.cfw)");
-        print("  mod set <id> <key> <val> mod 内のプレースホルダー値を上書き");
-        print("  mod show <id>            mod の詳細を表示");
-        print("  mod remove <id>          mod を削除");
-        print("  theme <name>             monochrome | ink | amber | paper");
-        print("  layout <mode>            focus | split | grid");
-        print("  set title <text>         見出し / AFKタイトルを設定");
-        print("  set memo <text>          メモ本文を設定");
-        print("  status                   現在の設定を表示");
-        print("  start                    インストール完了としてメイン画面を起動");
-        print("  gui                      GUIインストーラーへ移動");
-        print("  clear                    画面を消去");
-        print("  reset                    設定を初期化");
+        print("  list                           利用可能なウィジェット / mod 一覧");
+        print("  install <id ...>               ウィジェットまたは mod を有効化");
+        print("  remove <id ...>                ウィジェットまたは mod を無効化");
+        print("  mod list                       インストール済み .cfw mod 一覧");
+        print("  mod install git <repo>         GitHub の .fullwidget/*.cfw を導入");
+        print("  mod add <id> <cfw>             FormatOrder 書式の文字列から mod を追加");
+        print("  mod load <id> <url>            URL から .cfw ファイルを読込");
+        print("  mod set <id> <key> <val>       mod 内のプレースホルダー値を上書き");
+        print("  mod show <id>                  mod の詳細を表示");
+        print("  mod remove <id>                mod を削除");
+        print("  theme <name>                   monochrome | ink | amber | paper");
+        print("  layout <mode>                  focus | split | grid");
+        print("  set title <text>               見出し / AFKタイトルを設定");
+        print("  set memo <text>                メモ本文を設定");
+        print("  status                         現在の設定を表示");
+        print("  start                          インストール完了としてメイン画面を起動");
+        print("  gui                            GUIインストーラーへ移動");
+        print("  clear                          画面を消去");
+        print("  reset                          設定を初期化");
         break;
 
       case "list":
         Object.values(catalog).forEach((w) => {
           const mark = cfg.widgets.includes(w.id) ? "[x]" : "[ ]";
-          print(`  ${mark} ${w.id.padEnd(14)} ${w.description}`);
+          print(`  ${mark} ${w.id.padEnd(20)} ${w.description}`);
         });
         break;
 
