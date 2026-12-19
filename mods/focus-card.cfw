@@ -1,0 +1,8 @@
+// CustomFullWidget (.cfw) — Focus Status Card
+/*
+  mod set focus Task "ドキュメント作成" のように独自変数を上書きできます。
+*/
+"STATUS : {Title:string}
+TIME   : {Time:string} ({Date:string})
+TIMER  : {TimerMin:number} min base
+ACTIVE : {Widgets:array}"

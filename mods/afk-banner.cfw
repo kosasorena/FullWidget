@@ -1,0 +1,9 @@
+// CustomFullWidget (.cfw) — AFK Banner
+/*
+  書式は FormatOrder (.fo) 準拠。
+  コメントは //, #, /* ... *\/ が使えます。
+*/
+"[{Date:string} {TimeSec:string}] {Title:string}
+{Memo:string}
+
+online={Online:boolean}  theme={Theme:string}  view={ViewportW:number}x{ViewportH:number}"

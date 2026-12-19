@@ -1,0 +1,5 @@
+// CustomFullWidget (.cfw) — Network & Viewport Monitor
+"NET      : {Online:boolean}
+VIEWPORT : {ViewportW:number} x {ViewportH:number}
+THEME    : {Theme:string}
+UPDATED  : {TimeSec:string}"

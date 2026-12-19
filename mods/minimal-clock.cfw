@@ -1,0 +1,2 @@
+// CustomFullWidget (.cfw) — Minimal One-Line Clock
+"{TimeSec:string}  //  {Date:string}  //  {Subtitle:string}"
