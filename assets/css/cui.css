@@ -1,0 +1,73 @@
+body {
+  background: #0a0a0a;
+  color: #e4e4e4;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tty {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem 1.5rem;
+}
+
+.tty-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #222;
+  color: #777;
+  font-size: 12px;
+}
+
+.tty-output {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tty-line {
+  margin-bottom: 0.15rem;
+}
+
+.tty-muted {
+  color: #777;
+}
+
+.tty-ok {
+  color: #c8e6c9;
+}
+
+.tty-warn {
+  color: #f2c97d;
+}
+
+.tty-err {
+  color: #ef9a9a;
+}
+
+.tty-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid #222;
+  padding-top: 0.75rem;
+}
+
+.tty-prompt {
+  color: #a0a0a0;
+  white-space: nowrap;
+}
+
+.tty-input {
+  flex: 1;
+  color: #f5f5f5;
+  caret-color: #f5f5f5;
+}

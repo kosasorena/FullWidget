@@ -1,0 +1,51 @@
+/* Design Tokens: Utilitarian, quiet, high-contrast */
+:root {
+  --font-sans: "Inter", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --bg: #0c0c0c;
+  --surface: #141414;
+  --surface-alt: #1b1b1b;
+  --border: #262626;
+  --fg: #f0f0f0;
+  --fg-muted: #8a8a8a;
+  --fg-subtle: #555555;
+  --accent: #f0f0f0;
+  --accent-fg: #0c0c0c;
+}
+
+[data-theme="ink"] {
+  --bg: #0f1419;
+  --surface: #151c24;
+  --surface-alt: #1c2630;
+  --border: #273442;
+  --fg: #e6edf3;
+  --fg-muted: #8b9bb0;
+  --fg-subtle: #546478;
+  --accent: #7aa2c4;
+  --accent-fg: #0f1419;
+}
+
+[data-theme="amber"] {
+  --bg: #110e0a;
+  --surface: #1a150f;
+  --surface-alt: #241c13;
+  --border: #33271a;
+  --fg: #f2c97d;
+  --fg-muted: #a6854d;
+  --fg-subtle: #66502c;
+  --accent: #f2c97d;
+  --accent-fg: #110e0a;
+}
+
+[data-theme="paper"] {
+  --bg: #f4f2ec;
+  --surface: #ebe8df;
+  --surface-alt: #e2dfd5;
+  --border: #cbc6b8;
+  --fg: #1a1a18;
+  --fg-muted: #66635b;
+  --fg-subtle: #949085;
+  --accent: #1a1a18;
+  --accent-fg: #f4f2ec;
+}
