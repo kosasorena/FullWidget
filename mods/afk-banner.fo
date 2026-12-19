@@ -1,0 +1,20 @@
+// Sample FormatOrder (.fo) Mod for FullWidget
+/*
+  Available built-in placeholders:
+    {Title:string}      AFK title from config
+    {Subtitle:string}   AFK subtitle from config
+    {Memo:string}       Memo text
+    {Time:string}       HH:MM
+    {TimeSec:string}    HH:MM:SS
+    {Date:string}       YYYY-MM-DD
+    {Online:boolean}    Navigator online status
+    {Theme:string}      Current theme name
+    {ViewportW:number}  Window width
+    {ViewportH:number}  Window height
+    {TimerMin:number}   Timer base minutes
+    {Widgets:array}     Active widget list (JSON)
+*/
+"[{Date:string} {TimeSec:string}] {Title:string}
+{Memo:string}
+
+status: online={Online:boolean}  theme={Theme:string}  view={ViewportW:number}x{ViewportH:number}"
