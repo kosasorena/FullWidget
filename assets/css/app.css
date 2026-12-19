@@ -5,6 +5,66 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Top / Landing Page (index.html) */
+.landing {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.landing-inner {
+  width: 100%;
+  max-width: 680px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.landing-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.landing-desc {
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.landing-meta {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+}
+
+.meta-key {
+  color: var(--fg-subtle);
+}
+
 /* Boot / First-run screen */
 .boot-screen {
   display: flex;
@@ -275,7 +335,7 @@ body {
   50% { transform: scale(1.08); opacity: 0.95; }
 }
 
-/* FormatOrder (.fo) Mod Widget */
+/* FormatOrder (.cfw) Mod Widget */
 .fo-mod-wrap {
   width: 100%;
   max-width: 960px;
