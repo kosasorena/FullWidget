@@ -110,4 +110,4 @@ FullWidget/
 ```
 
 
-WebConsoleは[こちら](https://github.com/kosasorena/webconsole.git
+WebConsoleのGitは[こちら](https://github.com/kosasorena/webconsole.git)
