@@ -26,9 +26,6 @@
     return clean;
   }
 
-  /**
-   * Build runtime context values passed into FormatOrder (.fo) placeholders.
-   */
   function getContext(config, mod) {
     const now = new Date();
     const pad = (n) => String(n).padStart(2, "0");
@@ -58,7 +55,7 @@
     return {
       id: mod.id,
       name: mod.name || mod.id,
-      description: `[MOD .fo] ${mod.description || "FormatOrder custom widget"}`,
+      description: `[MOD .cfw] ${mod.description || "CustomFullWidget (FormatOrder)"}`,
       isMod: true,
       mount(container, config) {
         const wrap = document.createElement("div");
@@ -97,7 +94,6 @@
 
   function add(rawId, source, meta = {}) {
     const id = normalizeId(rawId);
-    // Validate .fo syntax before saving
     const parsed = window.FormatOrder.parseFormatOrder(source);
 
     const mods = loadAll().filter((m) => m.id !== id);
@@ -150,7 +146,6 @@
     localStorage.removeItem(MODS_KEY);
   }
 
-  // Auto-register saved mods on script load
   registerAll();
 
   window.FullWidgetMods = {
