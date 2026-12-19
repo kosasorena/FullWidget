@@ -17,7 +17,7 @@
   }
 
   function banner() {
-    print("FullWidget WebConsole (v1.1 — FormatOrder .fo mod support)", "tty-ok");
+    print("FullWidget WebConsole (v1.2 — CustomFullWidget .cfw mod support)", "tty-ok");
     print("Type 'help' for available commands, 'start' to launch.", "tty-muted");
     print("");
   }
@@ -29,7 +29,7 @@
     if (sub === "list") {
       const list = mods.loadAll();
       if (list.length === 0) {
-        print("No .fo mods installed.", "tty-muted");
+        print("No .cfw mods installed.", "tty-muted");
         return;
       }
       list.forEach((m) => {
@@ -44,7 +44,7 @@
       const id = args[1];
       const source = args.slice(2).join(" ");
       if (!id || !source) {
-        print("usage: mod add <id> <FormatOrder template>", "tty-warn");
+        print("usage: mod add <id> <FormatOrder(.cfw) template>", "tty-warn");
         return;
       }
       try {
@@ -63,10 +63,13 @@
       const id = args[1];
       const url = args[2];
       if (!id || !url) {
-        print("usage: mod load <id> <url_to_file.fo>", "tty-warn");
+        print("usage: mod load <id> <url_to_file.cfw>", "tty-warn");
         return;
       }
       try {
+        if (!url.toLowerCase().endsWith(".cfw")) {
+          print("warn: expected a .cfw (CustomFullWidget) file extension", "tty-warn");
+        }
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
@@ -148,9 +151,9 @@
         print("  list                     利用可能なウィジェット / mod 一覧");
         print("  install <id ...>         ウィジェットまたは mod を有効化");
         print("  remove <id ...>          ウィジェットまたは mod を無効化");
-        print("  mod list                 インストール済み .fo mod 一覧");
-        print("  mod add <id> <fo>        .fo 文字列から mod を追加");
-        print("  mod load <id> <url>      URL から .fo mod を読込 (例: ./mods/afk-banner.fo)");
+        print("  mod list                 インストール済み .cfw mod 一覧");
+        print("  mod add <id> <cfw>       FormatOrder 書式の文字列から mod を追加");
+        print("  mod load <id> <url>      .cfw ファイルを読込 (例: mod load banner ./mods/afk-banner.cfw)");
         print("  mod set <id> <key> <val> mod 内のプレースホルダー値を上書き");
         print("  mod show <id>            mod の詳細を表示");
         print("  mod remove <id>          mod を削除");
