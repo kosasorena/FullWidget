@@ -9,27 +9,56 @@
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
-  <main id="app" class="stage"></main>
+  <main class="landing">
+    <div class="landing-inner">
+      <div class="boot-label">FullWidget</div>
+      <h1 class="landing-title">全画面AFKウィジェット</h1>
+      <p class="landing-desc">
+        画面の端に置かない、ブラウザ完結のAFK・デスククロック表示。
+        CUI（WebConsole）と GUI の2系統でセットアップでき、FormatOrder（.cfw）で mod を追加できます。
+      </p>
 
-  <footer id="hud" class="hud-bar" style="display:none">
-    <span>FullWidget · [F] Fullscreen · [T] Theme</span>
-    <div class="hud-actions">
-      <button type="button" id="btn-theme">Theme</button>
-      <button type="button" id="btn-fs">Fullscreen</button>
-      <a href="cui.html">CUI</a>
-      <a href="gui.html">GUI</a>
+      <div class="landing-actions">
+        <a class="btn btn-primary" href="Widget.html">Widget.html を開く</a>
+        <a class="btn" href="cui.html">CUI (WebConsole)</a>
+        <a class="btn" href="gui.html">GUI Wizard</a>
+      </div>
+
+      <section class="landing-meta" id="landing-status">
+        <div class="meta-row">
+          <span class="meta-key">STATE</span>
+          <span id="st-installed">loading...</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">THEME / LAYOUT</span>
+          <span id="st-env">-</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">ACTIVE</span>
+          <span id="st-widgets">-</span>
+        </div>
+      </section>
     </div>
-  </footer>
+  </main>
 
   <script src="assets/js/core/store.js"></script>
   <script src="assets/js/core/formatorder.js"></script>
-  <script src="assets/js/core/engine.js"></script>
   <script src="assets/js/widgets/clock.js"></script>
   <script src="assets/js/widgets/memo.js"></script>
   <script src="assets/js/widgets/timer.js"></script>
   <script src="assets/js/widgets/sys.js"></script>
   <script src="assets/js/widgets/ambient.js"></script>
   <script src="assets/js/core/mods.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const store = window.FullWidgetStore;
+      const cfg = store.load();
+      store.applyTheme(cfg.theme);
+
+      document.getElementById("st-installed").textContent = cfg.installed ? "configured" : "not configured";
+      document.getElementById("st-env").textContent = `${cfg.theme} / ${cfg.layout}`;
+      document.getElementById("st-widgets").textContent = (cfg.widgets || []).join(", ") || "(none)";
+    })();
+  </script>
 </body>
 </html>
